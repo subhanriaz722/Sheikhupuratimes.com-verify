@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sheikhupura Times | Press Card Verification Portal</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eef3 0%, #dce3ec 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* main container */
+        .verify-container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* header / branding */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-header h1 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1A3E2F, #2B5A44);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .brand-header .tagline {
+            color: #4a627a;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            display: inline-block;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        /* verification card (main UI) */
+        .verification-panel {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0,0,0,0.02);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* two column layout */
+        .row-split {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .info-section {
+            flex: 1.2;
+            background: #ffffff;
+            padding: 2rem 2rem 2rem 2rem;
+            border-right: 1px solid #eef2f8;
+        }
+
+        .verify-section {
+            flex: 0.9;
+            background: #fafcff;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* press card replica mini style */
+        .press-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e3a2f;
+            margin-bottom: 1.5rem;
+        }
+
+        .press-badge i {
+            font-size: 0.9rem;
+        }
+
+        .card-preview {
+            background: #FEF9F0;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid #f0e5d2;
+            box-shadow: 0 6px 12px -8px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #E7D9BF;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .preview-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #7A5C2E;
+        }
+
+        .official-seal {
+            font-size: 0.7rem;
+            background: #e7dcc0;
+            padding: 4px 8px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 0.7rem;
+            font-size: 0.85rem;
+            gap: 10px;
+        }
+
+        .detail-label {
+            width: 100px;
+            font-weight: 600;
+            color: #4a5562;
+        }
+
+        .detail-value {
+            color: #1f2a3e;
+            font-weight: 500;
+            font-family: monospace;
+            letter-spacing: 0.3px;
+        }
+
+        .signature-area {
+            margin-top: 1rem;
+            padding-top: 0.6rem;
+            border-top: 1px dashed #e2d5bc;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: #6b5a3e;
+        }
+
+        .important-note {
+            background: #FEF1E0;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            color: #7a5a3a;
+            border-left: 3px solid #CFA668;
+        }
+
+        /* verification form */
+        .verif-title {
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #0F2E21;
+        }
+
+        .verif-sub {
+            color: #5d6f83;
+            font-size: 0.85rem;
+            margin-bottom: 1.8rem;
+            border-left: 3px solid #CFA668;
+            padding-left: 12px;
+        }
+
+        .input-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 6px;
+            color: #254e3b;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 60px;
+            transition: all 0.2s;
+            padding: 0 1rem;
+        }
+
+        .input-wrapper i {
+            color: #9aaebf;
+            font-size: 1rem;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.85rem 0.8rem;
+            border: none;
+            background: transparent;
+            font-size: 0.9rem;
+            font-family: monospace;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #2B5A44;
+            box-shadow: 0 0 0 3px rgba(43,90,68,0.1);
+        }
+
+        .verify-btn {
+            width: 100%;
+            background: #1e3a2f;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.8rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        .verify-btn:hover {
+            background: #113a2a;
+            transform: translateY(-2px);
+        }
+
+        .result-area {
+            margin-top: 2rem;
+            background: #eef3fa;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            transition: 0.2s;
+            border: 1px solid #dde5ef;
+        }
+
+        .result-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+        }
+
+        .valid-card {
+            color: #1f7840;
+        }
+
+        .invalid-card {
+            color: #c2412c;
+        }
+
+        .result-details {
+            font-size: 0.8rem;
+            color: #2d3e50;
+            line-height: 1.4;
+        }
+
+        .footnote {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7d8e9e;
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            body {
+                padding: 1rem;
+            }
+            .info-section, .verify-section {
+                flex: auto;
+                width: 100%;
+                border-right: none;
+                padding: 1.5rem;
+            }
+            .row-split {
+                flex-direction: column;
+            }
+            .info-section {
+                border-bottom: 1px solid #eef2f8;
+            }
+        }
+
+        /* actual card highlight */
+        .badge-digital {
+            background: #ebf4ef;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-address {
+            margin-top: 1.2rem;
+            font-size: 0.65rem;
+            color: #6c7e91;
+            text-align: center;
+            border-top: 1px solid #e2edf7;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="verify-container">
+    <div class="brand-header">
+        <h1><i class="fas fa-newspaper" style="color:#2B5A44; margin-right: 8px;"></i> Sheikhupura Times</h1>
+        <div class="tagline">DIGITAL NEWS NETWORK | OFFICIAL PRESS CARD VERIFICATION</div>
+    </div>
+
+    <div class="verification-panel">
+        <div class="row-split">
+            <!-- LEFT: Press Card Information (stored data based on image) -->
+            <div class="info-section">
+                <div class="press-badge">
+                    <i class="fas fa-id-card"></i> <span>VERIFIED PRESS CREDENTIAL</span>
+                </div>
+
+                <!-- Replica of the press card details for transparency -->
+                <div class="card-preview">
+                    <div class="preview-header">
+                        <h3><i class="fas fa-microphone-alt"></i> PRESS CARD</h3>
+                        <div class="official-seal"><i class="fas fa-stamp"></i> AUTHORIZED</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">DESIGNATION:</div>
+                        <div class="detail-value">SUB EDITOR</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">NAME (HOLDER):</div>
+                        <div class="detail-value">SUBHAN RIAZ</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">ID NUMBER:</div>
+                        <div class="detail-value" id="displayIdNumber">ST-RT-2025-0257</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">ISSUE DATE:</div>
+                        <div class="detail-value">15 APRIL 2026</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">VALID UNTIL:</div>
+                        <div class="detail-value">15 APRIL 2027</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">CNIC:</div>
+                        <div class="detail-value">35501-0553011-7</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">ISSUED BY:</div>
+                        <div class="detail-value">BILAL AZAN (President)</div>
+                    </div>
+                    <div class="signature-area">
+                        <span><i class="fas fa-signature"></i> Official Seal & Signature</span>
+                        <span><i class="fas fa-qrcode"></i> SCAN TO VERIFY</span>
+                    </div>
+                </div>
+
+                <div class="important-note">
+                    <i class="fas fa-shield-alt"></i> <strong>IMPORTANT:</strong> This card is non-transferable. Valid only with official signature and seal. Misuse is a punishable offense. This card remains property of Sheikhupura Times.
+                </div>
+
+                <div class="footer-address">
+                    <i class="fas fa-location-dot"></i> Sheikhupura, Punjab, Pakistan &nbsp;|&nbsp;
+                    <i class="fas fa-phone"></i> +92 344 4848500 &nbsp;|&nbsp;
+                    <i class="fas fa-envelope"></i> info@sheikhupuratimes.com<br>
+                    <span style="font-size:0.7rem"><i class="fab fa-facebook"></i> /sheikhupuratimes &nbsp; <i class="fab fa-twitter"></i> /sheikhupuratimes &nbsp; <i class="fab fa-instagram"></i> /sheikhupuratimes</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: Verification Interface (dynamic) -->
+            <div class="verify-section">
+                <div class="verif-title"><i class="fas fa-check-circle"></i> Verify Authenticity</div>
+                <div class="verif-sub">Enter the Press Card ID to confirm validity. <br> <strong>Example: ST-RT-2025-0257</strong></div>
+
+                <div class="input-group">
+                    <label><i class="fas fa-hashtag"></i> PRESS CARD ID NUMBER</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="cardIdInput" placeholder="e.g., ST-RT-2025-0257" autocomplete="off">
+                    </div>
+                </div>
+
+                <button class="verify-btn" id="verifyButton">
+                    <i class="fas fa-fingerprint"></i> VERIFY NOW
+                </button>
+
+                <!-- Result panel -->
+                <div class="result-area" id="resultPanel">
+                    <div class="result-status" id="resultStatusIcon">
+                        <i class="fas fa-shield-alt" style="font-size: 1.3rem;"></i> 
+                        <span id="statusText">Awaiting verification</span>
+                    </div>
+                    <div class="result-details" id="resultDetails">
+                        <i class="fas fa-info-circle"></i> Enter the ID number shown on the press card (e.g., ST-RT-2025-0257) to verify its status in real time.
+                    </div>
+                </div>
+                <div class="footnote">
+                    <i class="fas fa-globe"></i> Verify anytime: sheikhupuratimes.com/verify &nbsp;|&nbsp; ID: ST-RT-2025-0257
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- background watermark subtle -->
+    <div style="text-align: center; margin-top: 1.2rem; font-size: 0.7rem; color: #6f8aaa;">
+        <i class="fas fa-lock"></i> Digitally secured validation | Authorized by President Bilal Azan
+    </div>
+</div>
+
+<script>
+    // This is the official dataset based on provided press card image.
+    // The real press card data includes: ID, Name, Designation, Issue/Expiry, CNIC, Issued by, etc.
+    // For verification we match the ID number exactly and return full cardholder info.
+    const OFFICIAL_CARD_DATA = {
+        idNumber: "ST-RT-2025-0257",
+        fullName: "SUBHAN RIAZ",
+        designation: "SUB EDITOR",
+        issueDate: "15 APRIL 2026",
+        expiryDate: "15 APRIL 2027",
+        cnic: "35501-0553011-7",
+        issuedBy: "BILAL AZAN (President)",
+        status: "ACTIVE",
+        additional: "Valid official press credential | Sheikhupura Times Digital Network"
+    };
+
+    // In case we might have future expansion, but we respect exactly provided ID.
+    // For extra flexibility if somebody tries variations (case/trim), we treat as normalized.
+    function normalizeId(inputId) {
+        return inputId.trim().toUpperCase();
+    }
+
+    function isValidId(inputId) {
+        const normalized = normalizeId(inputId);
+        return normalized === OFFICIAL_CARD_DATA.idNumber;
+    }
+
+    function renderVerificationResult(isValid, enteredIdRaw) {
+        const statusIconSpan = document.getElementById("statusText");
+        const resultDetailsDiv = document.getElementById("resultDetails");
+        const statusIconContainer = document.getElementById("resultStatusIcon");
+        
+        if (isValid) {
+            // valid case: show full press card holder details
+            statusIconContainer.innerHTML = `<i class="fas fa-check-circle" style="font-size: 1.4rem; color: #1f7840;"></i> <span id="statusText" style="color:#1f7840; font-weight:700;">VERIFIED ✓ Authentic Press Card</span>`;
+            // Build detailed information matching the card
+            resultDetailsDiv.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap: 8px;">
+                    <div><strong><i class="fas fa-user-tie"></i> Cardholder:</strong> ${OFFICIAL_CARD_DATA.fullName}</div>
+                    <div><strong><i class="fas fa-badge"></i> Designation:</strong> ${OFFICIAL_CARD_DATA.designation}</div>
+                    <div><strong><i class="fas fa-id-card"></i> ID Number:</strong> ${OFFICIAL_CARD_DATA.idNumber}</div>
+                    <div><strong><i class="fas fa-calendar-alt"></i> Issue Date:</strong> ${OFFICIAL_CARD_DATA.issueDate} &nbsp;|&nbsp; <strong>Valid Until:</strong> ${OFFICIAL_CARD_DATA.expiryDate}</div>
+                    <div><strong><i class="fas fa-passport"></i> CNIC:</strong> ${OFFICIAL_CARD_DATA.cnic}</div>
+                    <div><strong><i class="fas fa-user-check"></i> Issuing Authority:</strong> ${OFFICIAL_CARD_DATA.issuedBy}</div>
+                    <div class="badge-digital" style="margin-top:6px; background:#DFF0E6;"><i class="fas fa-stamp"></i> Status: ${OFFICIAL_CARD_DATA.status} | Verified through official registry</div>
+                    <div style="font-size:0.7rem; color:#2d5a44; margin-top:6px;"><i class="fas fa-shield-alt"></i> This card is property of Sheikhupura Times. Valid with signature & seal.</div>
+                </div>
+            `;
+        } else {
+            // invalid or not found scenario
+            let errorMsg = "";
+            if (enteredIdRaw.trim() === "") {
+                errorMsg = "No ID entered. Please enter a valid Press Card ID (e.g., ST-RT-2025-0257).";
+            } else {
+                errorMsg = `The ID "${enteredIdRaw.trim()}" does not match any active press card in our registry. Please check the spelling and format. Example: ST-RT-2025-0257`;
+            }
+            statusIconContainer.innerHTML = `<i class="fas fa-times-circle" style="font-size: 1.4rem; color: #c2412c;"></i> <span id="statusText" style="color:#c2412c; font-weight:700;">INVALID / NOT RECOGNIZED</span>`;
+            resultDetailsDiv.innerHTML = `
+                <div style="background:#fff5f2; padding:0.8rem; border-radius:1rem;">
+                    <i class="fas fa-exclamation-triangle" style="color:#c2412c; margin-right:8px;"></i> 
+                    ${errorMsg}<br><br>
+                    <strong>Tip:</strong> Official press card ID format is <strong>ST-RT-2025-0257</strong>. If you have a valid card, please re-enter the ID exactly as printed.
+                    <hr style="margin:12px 0; border-color:#eeddcc;">
+                    <i class="fas fa-phone-alt"></i> For assistance contact: <strong>+92 344 4848500</strong> or email info@sheikhupuratimes.com
+                </div>
+            `;
+        }
+    }
+
+    // additional interactive simulation to ensure that the 'verify anytime' matches ID and we also can display pre-filled demo?
+    function verifyCurrentInput() {
+        const inputField = document.getElementById("cardIdInput");
+        const rawId = inputField.value;
+        const isValid = isValidId(rawId);
+        renderVerificationResult(isValid, rawId);
+    }
+
+    // optional: set demo valid ID on load for user convenience? not necessary, but helps understanding
+    // but also update display of ID number left panel — we already have it static
+    // For better UI we could also highlight the ID copy action? and also prefill placeholder with valid ID if needed.
+    // Provide quick click to "try exam
